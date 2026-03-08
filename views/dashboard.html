@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="INFOCY Dashboard — Manage your professional contacts and files." />
+    <title>INFOCY — Dashboard</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Animated background shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+
+    <!-- ─── Top Navigation Bar ──────────────────────────────── -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <span class="nav-logo">INFOCY</span>
+        </div>
+        <div class="nav-right">
+            <span class="nav-greeting" id="navGreeting">Hello</span>
+            <div class="nav-avatar" id="navAvatar">?</div>
+            <button class="nav-logout-btn" id="logoutBtn" title="Sign Out">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ─── Main Content ────────────────────────────────────── -->
+    <main class="dash-main">
+
+        <!-- Tab Switcher -->
+        <div class="tab-bar">
+            <button class="tab active" data-tab="contacts">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                </svg>
+                Contacts
+                <span class="tab-count" id="contactCount">0</span>
+            </button>
+            <button class="tab" data-tab="files">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                </svg>
+                Files
+                <span class="tab-count" id="fileCount">0</span>
+            </button>
+        </div>
+
+        <!-- ─── Contacts Section ─────────────────────────────── -->
+        <section class="section" id="contactsSection">
+            <div class="section-header">
+                <h2 class="section-title">Contacts</h2>
+                <span class="section-limit" id="contactLimit">0 / 10</span>
+            </div>
+
+            <div class="items-grid" id="contactsGrid"></div>
+
+            <div class="empty-state" id="contactsEmpty" hidden>
+                <div class="empty-icon">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                        <circle cx="32" cy="22" r="12" />
+                        <path d="M10 56v-4a16 16 0 0 1 44 0v4" />
+                    </svg>
+                </div>
+                <h3>No contacts yet</h3>
+                <p>Add up to 10 professional contacts.</p>
+            </div>
+
+            <button class="add-btn" id="addContactBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <line x1="12" y1="5" x2="12" y2="19" />
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                Add Contact
+            </button>
+        </section>
+
+        <!-- ─── Files Section ────────────────────────────────── -->
+        <section class="section" id="filesSection" hidden>
+            <div class="section-header">
+                <h2 class="section-title">Files</h2>
+                <span class="section-limit">Max 2 MB per file</span>
+            </div>
+
+            <div class="items-grid" id="filesGrid"></div>
+
+            <div class="empty-state" id="filesEmpty" hidden>
+                <div class="empty-icon">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1.5">
+                        <path d="M40 8H16a4 4 0 0 0-4 4v40a4 4 0 0 0 4 4h32a4 4 0 0 0 4-4V20z" />
+                        <polyline points="40 8 40 20 52 20" />
+                    </svg>
+                </div>
+                <h3>No files yet</h3>
+                <p>Upload PDF, Word, Excel, images and more (max 2 MB).</p>
+            </div>
+
+            <label class="add-btn upload-label" id="uploadLabel">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                Upload File
+                <input type="file" id="fileInput" hidden />
+            </label>
+        </section>
+
+    </main>
+
+    <!-- ─── Contact Modal ───────────────────────────────────── -->
+    <div class="modal-overlay" id="contactModal" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="contactModalTitle">New Contact</h2>
+                <button class="modal-close" id="contactModalClose">&times;</button>
+            </div>
+            <form id="contactForm" autocomplete="off">
+                <div class="input-group">
+                    <label for="cName">Name *</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <input type="text" id="cName" placeholder="John Doe" required maxlength="80" />
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="cEmail">Email</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2" />
+                            <path d="M22 4l-10 8L2 4" />
+                        </svg>
+                        <input type="email" id="cEmail" placeholder="john@company.com" maxlength="120" />
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="cPhone">Phone</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        <input type="tel" id="cPhone" placeholder="+1 234 567 8900" maxlength="20" />
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="cCompany">Company</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                        </svg>
+                        <input type="text" id="cCompany" placeholder="Acme Corp" maxlength="80" />
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary" id="saveContactBtn">
+                    <span class="btn-text" id="saveContactText">Save Contact</span>
+                    <span class="btn-loader" hidden></span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/dashboard.js"></script>
+</body>
+
+</html>
